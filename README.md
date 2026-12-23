@@ -92,5 +92,5 @@ before importing a tool into Bolna.
 `system-prompt.txt` is the exact text in the Bolna Canvas. SHA-256 of the normalised text:
 
 ```
-e0378624cdc9e5ff64ba7e82965de8456b503c7a2caef87312dae09275330be2
+7cab9b50fda2dc8426534565b24245843f05fc1d5f7b46b974cfd1adc3f34579
 ```
