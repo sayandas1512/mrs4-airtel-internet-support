@@ -1,0 +1,20 @@
+{
+  "name": "run_line_test",
+  "description": "Use this when there is no outage in the caller's area but their internet still does not work. Tell the caller the result and the self-fix step.",
+  "pre_call_message": "I am running a quick test on your line. This takes a moment.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {"type": "string", "description": "Caller's 10-digit mobile number."}
+    },
+    "required": ["mobile"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {"mobile": "%(mobile)s"},
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/line-test",
+    "api_token": "Bearer <CLASS_KEY>",
+    "headers": {"Content-Type": "application/json", "X-Mesa-Soft-Errors": "1"}
+  }
+}

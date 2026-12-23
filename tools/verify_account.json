@@ -1,0 +1,21 @@
+{
+  "name": "verify_account",
+  "description": "Use this first, as soon as the caller has told you their mobile number and the last 4 digits of their account number. It verifies them and returns their plan and data usage. If verified is false, ask for the last 4 digits again.",
+  "pre_call_message": "Thank you. One moment while I check your account.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {"type": "string", "description": "Caller's 10-digit mobile number, digits only."},
+      "account_last4": {"type": "string", "description": "Last 4 digits of the account number."}
+    },
+    "required": ["mobile", "account_last4"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {"mobile": "%(mobile)s", "account_last4": "%(account_last4)s"},
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",
+    "api_token": "Bearer <CLASS_KEY>",
+    "headers": {"X-Mesa-Soft-Errors": "1"}
+  }
+}

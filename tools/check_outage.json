@@ -1,0 +1,20 @@
+{
+  "name": "check_outage",
+  "description": "Use this when the caller reports no internet or a slow connection, after verify_account, with the pincode from that result. If there is an outage, tell the caller the cause and expected fix time instead of troubleshooting.",
+  "pre_call_message": "Let me check for any network issue in your area.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pincode": {"type": "string", "description": "6-digit pincode from verify_account."}
+    },
+    "required": ["pincode"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {"pincode": "%(pincode)s"},
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/outages",
+    "api_token": "Bearer <CLASS_KEY>",
+    "headers": {"X-Mesa-Soft-Errors": "1"}
+  }
+}
